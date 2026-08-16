@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Araling Panlipunan 7–10 Learning Hub" />
+  <title>Araling Panlipunan Learning Hub</title>
+
+  
+  <style>
+    :root{
+      --ink:#1f2633;
+      --muted:#6d6b66;
+      --paper:#f4ead7;
+      --paper-2:#fbf7ed;
+      --navy:#17324d;
+      --navy-2:#244c6b;
+      --burgundy:#7b2f3a;
+      --burgundy-2:#a54a55;
+      --gold:#c79a45;
+      --gold-2:#e0be72;
+      --olive:#66704b;
+      --line:#d9c9aa;
+      --white:#fffdf8;
+      --shadow:0 14px 34px rgba(54,42,26,.13);
+      --shadow-soft:0 8px 18px rgba(54,42,26,.09);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      color:var(--ink);
+      background:
+        linear-gradient(rgba(255,255,255,.18),rgba(255,255,255,.18)),
+        radial-gradient(circle at 12% 10%, rgba(199,154,69,.14), transparent 25%),
+        radial-gradient(circle at 88% 18%, rgba(123,47,58,.10), transparent 24%),
+        linear-gradient(180deg,#f8f1e4 0%,#f1e4cf 100%);
+      font-family:Georgia,"Times New Roman",serif;
+      min-height:100vh;
+    }
+
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+
+    .top-accent{
+      height:9px;
+      background:linear-gradient(90deg,var(--navy),var(--burgundy),var(--gold),var(--olive),var(--navy));
+    }
+
+    .nav{
+      position:sticky;top:0;z-index:50;
+      backdrop-filter:blur(10px);
+      background:rgba(248,241,228,.94);
+      border-bottom:1px solid rgba(180,155,115,.45);
+      box-shadow:0 4px 14px rgba(72,55,30,.06);
+    }
+
+    .nav-inner{
+      max-width:1180px;margin:auto;padding:13px 22px;
+      display:flex;align-items:center;justify-content:space-between;gap:16px;
+    }
+
+    .brand{
+      display:flex;align-items:center;gap:12px;
+      font-weight:900;letter-spacing:.5px;color:var(--navy);
+    }
+
+    .brand-mark{
+      width:46px;height:46px;border-radius:50%;
+      display:grid;place-items:center;
+      background:
+        radial-gradient(circle at center,#f4dfaa 0 36%,var(--gold) 37% 42%,var(--navy) 43% 100%);
+      box-shadow:0 0 0 3px #f7edd7,0 0 0 5px var(--gold),var(--shadow-soft);
+      color:#fff;font-size:21px;
+    }
+
+    .brand small{
+      display:block;font-family:Inter,Arial,sans-serif;
+      font-size:10px;color:#7f725e;font-weight:800;
+      letter-spacing:1.4px;text-transform:uppercase;margin-top:3px;
+    }
+
+    .nav-links{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+    .nav-links a{
+      padding:9px 13px;border-radius:10px;
+      font-family:Inter,Arial,sans-serif;
+      font-size:12px;font-weight:900;color:var(--navy);
+      border:1px solid transparent;transition:.2s;
+    }
+    .nav-links a:hover{
+      background:var(--navy);color:#fff;border-color:var(--gold);
+      transform:translateY(-1px);
+    }
+
+    .hero{
+      max-width:1180px;margin:0 auto;padding:58px 22px 36px;
+      display:grid;grid-template-columns:1.18fr .82fr;gap:30px;align-items:center;
+    }
+
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:8px;
+      background:#fffaf0;border:1px solid var(--gold);
+      box-shadow:var(--shadow-soft);padding:8px 12px;border-radius:10px;
+      font-family:Inter,Arial,sans-serif;font-size:11px;font-weight:900;
+      color:var(--burgundy);margin-bottom:16px;letter-spacing:.5px;
+    }
+
+    h1{
+      margin:0;font-size:clamp(42px,7vw,76px);
+      line-height:.96;letter-spacing:-2px;color:var(--navy);
+    }
+
+    .hero .accent{
+      color:var(--burgundy);
+      position:relative;
+    }
+
+    .hero .accent:after{
+      content:"";
+      position:absolute;left:0;right:0;bottom:-7px;height:4px;
+      background:linear-gradient(90deg,var(--gold),transparent);
+      border-radius:4px;
+    }
+
+    .hero p{
+      max-width:760px;font-family:Inter,Arial,sans-serif;
+      font-size:16px;line-height:1.75;color:#5f5d57;margin:22px 0 24px;
+    }
+
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      border-radius:12px;padding:13px 18px;
+      font-family:Inter,Arial,sans-serif;font-weight:900;
+      cursor:pointer;transition:.2s;border:1px solid transparent;
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{
+      background:var(--navy);color:#fff;border-color:var(--gold);
+      box-shadow:0 10px 20px rgba(23,50,77,.18);
+    }
+    .btn-soft{
+      background:#fff8eb;color:var(--burgundy);
+      border:1px solid #cfae73;box-shadow:var(--shadow-soft);
+    }
+
+    .hero-art{
+      min-height:350px;position:relative;border-radius:26px;
+      border:1px solid #cdb987;
+      background:
+        linear-gradient(rgba(255,250,240,.80),rgba(255,250,240,.84)),
+        repeating-linear-gradient(0deg,transparent 0 25px,rgba(116,92,55,.04) 25px 26px),
+        #efe0c3;
+      box-shadow:var(--shadow);overflow:hidden;
+    }
+
+    .hero-art:before{
+      content:"";
+      position:absolute;inset:16px;border:1px solid rgba(123,47,58,.25);
+      border-radius:18px;pointer-events:none;
+    }
+
+    .sun{
+      position:absolute;width:165px;height:165px;border-radius:50%;
+      background:radial-gradient(circle,#f7e3ad 0 45%,#d9b45f 46% 50%,rgba(217,180,95,.12) 51%);
+      top:52px;left:50%;transform:translateX(-50%);
+    }
+
+    .mountain{
+      position:absolute;bottom:-8px;width:0;height:0;
+      border-left:190px solid transparent;border-right:190px solid transparent;
+      border-bottom:218px solid rgba(76,104,92,.43);
+      left:50%;transform:translateX(-50%);
+    }
+    .mountain.two{
+      border-left-width:150px;border-right-width:150px;
+      border-bottom:176px solid rgba(92,71,88,.28);left:35%;
+    }
+
+    .book{
+      position:absolute;left:50%;bottom:25px;transform:translateX(-50%);
+      width:220px;height:100px;border-radius:10px 10px 24px 24px;
+      background:linear-gradient(90deg,#d7b06d 0 49%,#fffaf0 49% 51%,#8ea6b5 51%);
+      box-shadow:0 12px 25px rgba(54,60,69,.16);
+      border:2px solid rgba(255,255,255,.7);
+    }
+    .book:before,.book:after{
+      content:"";position:absolute;top:18px;width:74px;height:2px;
+      background:rgba(48,56,66,.23);
+      box-shadow:0 13px 0 rgba(48,56,66,.18),0 26px 0 rgba(48,56,66,.13);
+    }
+    .book:before{left:23px}.book:after{right:23px}
+
+    .ap-logo{
+      position:absolute;right:18px;top:18px;
+      width:146px;padding:10px 11px 9px;
+      border-radius:16px;
+      background:linear-gradient(145deg,var(--navy),#244d6a);
+      color:#fff;border:2px solid var(--gold);
+      box-shadow:0 10px 22px rgba(23,50,77,.24);
+      text-align:center;
+      font-family:Inter,Arial,sans-serif;
+    }
+
+    .ap-logo .crest{
+      width:46px;height:46px;margin:0 auto 7px;border-radius:50%;
+      display:grid;place-items:center;
+      background:#f7e2aa;color:var(--navy);
+      border:3px double var(--burgundy);
+      font-size:21px;
+    }
+
+    .ap-logo strong{
+      display:block;font-size:13px;letter-spacing:.9px;
+    }
+
+    .ap-logo small{
+      display:block;margin-top:3px;font-size:9px;line-height:1.25;
+      color:#f5dfad;letter-spacing:.5px;
+    }
+
+    main{max-width:1180px;margin:auto;padding:15px 22px 70px}
+
+    .section-head{
+      display:flex;align-items:end;justify-content:space-between;gap:20px;margin:28px 0 20px;
+    }
+
+    .section-head h2{
+      margin:0;font-size:clamp(28px,4vw,42px);
+      color:var(--navy);letter-spacing:-.7px;
+    }
+
+    .section-head p{
+      margin:8px 0 0;color:#6d685f;font-family:Inter,Arial,sans-serif;
+    }
+
+    .search{min-width:min(100%,340px);position:relative}
+    .search input{
+      width:100%;border:1px solid #cdb987;background:#fffaf0;
+      border-radius:12px;padding:13px 16px 13px 42px;outline:none;
+      color:var(--ink);box-shadow:var(--shadow-soft);
+      font-family:Inter,Arial,sans-serif;
+    }
+    .search span{position:absolute;left:15px;top:50%;transform:translateY(-50%);opacity:.58}
+
+    .grade-tabs{
+      display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px;
+    }
+
+    .grade-tab{
+      border:1px solid #cdb987;background:linear-gradient(180deg,#fffaf0,#f6ead4);
+      border-radius:16px;padding:18px;text-align:left;cursor:pointer;
+      box-shadow:var(--shadow-soft);transition:.22s;position:relative;overflow:hidden;
+    }
+
+    .grade-tab::before{
+      content:"";
+      position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--tab-color);
+    }
+
+    .grade-tab:hover,.grade-tab.active{
+      transform:translateY(-3px);
+      box-shadow:var(--shadow);
+      border-color:var(--gold);
+    }
+
+    .grade-tab.active{
+      background:linear-gradient(180deg,#fffdf7,#f4e2bf);
+      outline:3px solid rgba(199,154,69,.30);
+    }
+
+    .grade-tab b{font-size:20px;color:var(--navy)}
+    .grade-tab small{
+      display:block;color:#746d62;margin-top:5px;font-weight:700;
+      font-family:Inter,Arial,sans-serif;font-size:12px;
+    }
+
+    .learning-shell{
+      display:grid;grid-template-columns:230px 1fr;gap:20px;align-items:start;
+    }
+
+    .term-panel{
+      position:sticky;top:92px;
+      background:#fff8eb;border:1px solid #cdb987;
+      border-radius:16px;padding:12px;box-shadow:var(--shadow-soft);
+    }
+
+    .term-panel .label{
+      font-family:Inter,Arial,sans-serif;
+      font-size:10px;color:#7a715f;font-weight:900;letter-spacing:1px;
+      text-transform:uppercase;padding:8px 10px 10px;
+    }
+
+    .term-btn{
+      width:100%;border:1px solid transparent;background:transparent;color:#4d5967;
+      padding:12px 13px;border-radius:10px;text-align:left;font-weight:900;
+      cursor:pointer;margin:3px 0;transition:.18s;font-family:Inter,Arial,sans-serif;
+    }
+
+    .term-btn:hover{background:#f4e7cf;border-color:#d2b67e}
+    .term-btn.active{
+      background:var(--burgundy);color:#fff;border-color:var(--gold);
+      box-shadow:0 7px 15px rgba(123,47,58,.18);
+    }
+
+    .term-content{min-width:0}
+
+    .content-banner{
+      background:#fff8eb;border:1px solid #cdb987;border-radius:16px;
+      padding:20px 22px;box-shadow:var(--shadow-soft);
+      display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:14px;
+    }
+
+    .content-banner h3{margin:0;font-size:24px;color:var(--navy)}
+    .content-banner p{
+      margin:6px 0 0;color:#746d62;font-size:13px;font-family:Inter,Arial,sans-serif;
+    }
+
+    .tag{
+      font-family:Inter,Arial,sans-serif;
+      font-size:10px;padding:6px 9px;background:#efe1c7;border:1px solid #d6bd8a;
+      border-radius:999px;color:#6f5a34;font-weight:900;text-transform:uppercase;letter-spacing:.7px;
+    }
+
+    .week-grid{
+      display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;
+    }
+
+    .week-card{
+      border:1px solid #cdb987;
+      background:linear-gradient(180deg,#fffdf8,#f8edd9);
+      border-radius:17px;padding:18px;box-shadow:var(--shadow-soft);transition:.2s;
+    }
+
+    .week-card:hover{
+      transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--gold);
+    }
+
+    .week-top{
+      display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px;
+    }
+
+    .week-title{
+      display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;color:var(--navy);
+    }
+
+    .week-number{
+      width:42px;height:42px;border-radius:50%;
+      display:grid;place-items:center;
+      background:var(--navy);color:#fff;
+      border:3px double var(--gold);
+      font-family:Inter,Arial,sans-serif;font-size:12px;font-weight:950;
+    }
+
+    .resource-row{
+      display:grid;grid-template-columns:1fr 1fr;gap:11px;
+    }
+
+    .resource-link{
+      min-height:58px;
+      border-radius:12px;
+      border:2px solid var(--gold);
+      background:linear-gradient(180deg,#ffffff,#f8edd8);
+      padding:13px 14px;
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+      font-family:Inter,Arial,sans-serif;font-weight:900;font-size:13px;
+      transition:.18s;
+      box-shadow:0 6px 14px rgba(77,58,29,.10);
+      position:relative;overflow:hidden;
+    }
+
+    .resource-link:before{
+      content:"CLICK";
+      position:absolute;right:8px;top:6px;
+      font-size:8px;letter-spacing:.8px;color:#9a783b;opacity:.75;
+    }
+
+    .resource-link:hover{
+      transform:translateY(-3px) scale(1.01);
+      background:var(--navy);color:#fff;
+      border-color:var(--gold-2);
+      box-shadow:0 10px 20px rgba(23,50,77,.18);
+    }
+
+    .resource-link:nth-child(2):hover{
+      background:var(--burgundy);
+      box-shadow:0 10px 20px rgba(123,47,58,.18);
+    }
+
+    .resource-link.pending{
+      opacity:.52;
+      background:#efe8dc;
+      border-style:dashed;
+      box-shadow:none;
+    }
+
+    .resource-link.pending:before{content:"WALA PANG LINK"}
+
+    .resource-link .icon{
+      width:34px;height:34px;border-radius:9px;
+      display:inline-grid;place-items:center;
+      background:#f2dfb5;font-size:17px;
+      margin-right:6px;
+    }
+
+    .resource-link:hover .icon{background:#fff3d4;color:var(--ink)}
+    .resource-link .arrow{
+      opacity:.9;font-size:18px;font-weight:1000;
+    }
+
+    .empty{
+      padding:50px 24px;text-align:center;background:#fff8eb;
+      border:1px dashed #b99a63;border-radius:16px;
+      color:#756b5d;font-family:Inter,Arial,sans-serif;
+    }
+
+    .footer{
+      padding:30px 22px 50px;border-top:1px solid #cdb987;
+      text-align:center;color:#786d5e;font-size:13px;font-family:Inter,Arial,sans-serif;
+    }
+    .footer strong{color:var(--navy)}
+
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .hero-art{min-height:300px}
+      .grade-tabs{grid-template-columns:repeat(2,1fr)}
+      .learning-shell{grid-template-columns:1fr}
+      .term-panel{
+        position:static;display:grid;grid-template-columns:repeat(3,1fr);gap:7px;
+      }
+      .term-panel .label{grid-column:1/-1}
+      .term-btn{text-align:center}
+      .week-grid{grid-template-columns:1fr}
+      .nav-links{display:none}
+    }
+
+    @media (max-width:560px){
+      .nav-inner{padding:12px 14px}
+      .hero{padding:40px 15px 24px}
+      main{padding:10px 15px 55px}
+      h1{font-size:43px}
+      .hero p{font-size:15px}
+      .grade-tabs{grid-template-columns:1fr 1fr;gap:9px}
+      .grade-tab{padding:14px}
+      .section-head{align-items:stretch;flex-direction:column}
+      .search{min-width:100%}
+      .resource-row{grid-template-columns:1fr}
+      .content-banner{align-items:flex-start;flex-direction:column}
+      .ap-logo{width:132px}
+    }
+  </style>
+
+</head>
+
+<body>
+  <div class="top-accent"></div>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#home">
+        <div class="brand-mark">🏛️</div>
+        <div>
+          ARALING PANLIPUNAN
+          <small>Learning Hub • AP 7–10</small>
+        </div>
+      </a>
+
+      <div class="nav-links">
+        <a href="#learning-hub" data-grade-jump="7">AP 7</a>
+        <a href="#learning-hub" data-grade-jump="8">AP 8</a>
+        <a href="#learning-hub" data-grade-jump="9">AP 9</a>
+        <a href="#learning-hub" data-grade-jump="10">AP 10</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="home">
+    <div>
+      <div class="eyebrow">🇵🇭 MAKABANSA • MAKATAO • MAPANURI</div>
+      <h1>Galugarin ang <span class="accent">Araling Panlipunan.</span></h1>
+      <p>
+        Isang organisadong learning space para sa AP 7, AP 8, AP 9, at AP 10.
+        Piliin ang baitang, termino, at linggo upang mabuksan ang Module at Activity.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#learning-hub">Simulan ang Pag-aaral →</a>
+        <button class="btn btn-soft" id="randomLesson">🎲 Random Week</button>
+      </div>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="ap-logo">
+      <div class="crest">📜</div>
+      <strong>ARALING PANLIPUNAN</strong>
+      <small>AP 7 • AP 8 • AP 9 • AP 10</small>
+    </div>
+      <div class="sun"></div>
+      <div class="mountain two"></div>
+      <div class="mountain"></div>
+      <div class="book"></div>
+    </div>
+  </header>
+
+  <main id="learning-hub">
+    <div class="section-head">
+      <div>
+        <h2>Piliin ang iyong aralin</h2>
+        <p>Grade Level → Term → Week → Module / Activity</p>
+      </div>
+      <label class="search">
+        <span>⌕</span>
+        <input id="weekSearch" type="search" placeholder="Hanapin: Week 4, Module, Activity..." />
+      </label>
+    </div>
+
+    <div class="grade-tabs">
+      <button class="grade-tab active" data-grade="7" style="--tab-color:#7b2f3a">
+        <b>AP 7</b><small>Pilipinas at Timog-Silangang Asya</small>
+      </button>
+      <button class="grade-tab" data-grade="8" style="--tab-color:#b27a3d">
+        <b>AP 8</b><small>Daigdig at Kasaysayan</small>
+      </button>
+      <button class="grade-tab" data-grade="9" style="--tab-color:#66704b">
+        <b>AP 9</b><small>Ekonomiks</small>
+      </button>
+      <button class="grade-tab" data-grade="10" style="--tab-color:#244c6b">
+        <b>AP 10</b><small>Kontemporaryong Isyu</small>
+      </button>
+    </div>
+
+    <section class="learning-shell">
+      <aside class="term-panel">
+        <div class="label">Piliin ang Termino</div>
+        <button class="term-btn active" data-term="1">Term 1</button>
+        <button class="term-btn" data-term="2">Term 2</button>
+        <button class="term-btn" data-term="3">Term 3</button>
+      </aside>
+
+      <div class="term-content">
+        <div class="content-banner">
+          <div>
+            <h3 id="currentTitle">AP 7 • Term 1</h3>
+            <p>Week 1–10 • Module at Activity bawat linggo</p>
+          </div>
+          <span class="tag">Editable Links</span>
+        </div>
+
+        <div class="week-grid" id="weekGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <strong>Araling Panlipunan Learning Hub</strong><br>
+    AP 7–10 • Term 1–3 • Week 1–10
+  </footer>
+
+  <script>
+    /* ============================================================
+       ⭐ LINK DATABASE — DITO LANG KAYO MAG-E-EDIT NG MGA URL ⭐
+
+       Halimbawa:
+       week1: {
+         module: "https://youtube.com/...",
+         activity: "https://forms.office.com/..."
+       },
+
+       Kapag wala pang link, iwan muna bilang "#".
+       HUWAG baguhin ang ap7 / term1 / week1 labels.
+       ============================================================ */
+
+    const LINKS = {
+      ap7: {
+        term1: {
+          week1: { module: "#", activity: "#" },
+          week2: { module: "#", activity: "#" },
+          week3: { module: "#", activity: "#" },
+          week4: { module: "#", activity: "#" },
+          week5: { module: "#", activity: "#" },
+          week6: { module: "#", activity: "#" },
+          week7: { module: "#", activity: "#" },
+          week8: { module: "#", activity: "#" },
+          week9: { module: "https://youtu.be/nEsJ-IRwA1Y?si=nCk3ZTKwQnCrsTwC", activity: "#" },
+          week10: { module: "#", activity: "#" },
+        },
+        term2: {
+          week1: { module: "#", activity: "#" },
+          week2: { module: "#", activity: "#" },
+          week3: { module: "#", activity: "#" },
+          week4: { module: "#", activity: "#" },
+          week5: { module: "#", activity: "#" },
+          week6: { module: "#", activity: "#" },
+          week7: { module: "#", activity: "#" },
+          week8: { module: "#", activity: "#" },
+          week9: { module: "#", activity: "#" },
+          week10: { module: "#", activity: "#" },
+        },
+        term3: {
+          week1: { module: "#", activity: "#" },
+          week2: { module: "#", activity: "#" },
+          week3: { module: "#", activity: "#" },
+          week4: { module: "#", activity: "#" },
+          week5: { module: "#", activity: "#" },
+          week6: { module: "#", activity: "#" },
+          week7: { module: "#", activity: "#" },
+          week8: { module: "#", activity: "#" },
+          week9: { module: "#", activity: "#" },
+          week10: { module: "#", activity: "#" },
+        },
+      },
+      ap8: {
+        term1: {
+          week1: { module: "#", activity: "#" },
+          week2: { module: "#", activity: "#" },
+          week3: { module: "#", activity: "#" },
+          week4: { module: "#", activity: "#" },
+          week5: { module: "#", activity: "#" },
+          week6: { module: "#", activity: "#" },
+          week7: { module: "#", activity: "#" },
+          week8: { module: "#", activity: "#" },
+          week9: { module: "https://youtu.be/_HKicpytRw8?si=T4igj-hpFTwMVdjy", activity: "#" },
+          week10: { module: "#", activity: "#" },
+        },
+        term2: {
+          week1: { module: "#", activity: "#" },
+          week2: { module: "#", activity: "#" },
+          week3: { module: "#", activity: "#" },
+          week4: { module: "#", activity: "#" },
+          week5: { module: "#", activity: "#" },
+          week6: { module: "#", activity: "#" },
+          week7: { module: "#", activity: "#" },
+          week8: { module: "#", activity: "#" },
+          week9: { module: "#", activity: "#" },
+          week10: { module: "#", activity: "#" },
+        },
+        term3: {
+          week1: { module: "#", activity: "#" },
+          week2: { module: "#", activity: "#" },
+          week3: { module: "#", activity: "#" },
+          week4: { module: "#", activity: "#" },
+          week5: { module: "#", activity: "#" },
+          week6: { module: "#", activity: "#" },
+          week7: { module: "#", activity: "#" },
+          week8: { module: "#", activity: "#" },
+          week9: { module: "#", activity: "#" },
+          week10: { module: "#", activity: "#" },
+        },
+      },
+      ap9: {
+        term1: {
+          week1: { module: "#", activity: "#" },
+          week2: { module: "#", activity: "#" },
+          week3: { module: "#", activity: "#" },
+          week4: { module: "#", activity: "#" },
+          week5: { module: "#", activity: "#" },
+          week6: { module: "#", activity: "#" },
+          week7: { module: "#", activity: "#" },
+          week8: { module: "#", activity: "#" },
+          week9: { module: "https://youtu.be/KtKu3NMHlLo?si=LSMu2j9mUz3MAAQ3", activity: "#" },
+          week10: { module: "#", activity: "#" },
+        },
+        term2: {
+          week1: { module: "#", activity: "#" },
+          week2: { module: "#", activity: "#" },
+          week3: { module: "#", activity: "#" },
+          week4: { module: "#", activity: "#" },
+          week5: { module: "#", activity: "#" },
+          week6: { module: "#", activity: "#" },
+          week7: { module: "#", activity: "#" },
+          week8: { module: "#", activity: "#" },
+          week9: { module: "#", activity: "#" },
+          week10: { module: "#", activity: "#" },
+        },
+        term3: {
+          week1: { module: "#", activity: "#" },
+          week2: { module: "#", activity: "#" },
+          week3: { module: "#", activity: "#" },
+          week4: { module: "#", activity: "#" },
+          week5: { module: "#", activity: "#" },
+          week6: { module: "#", activity: "#" },
+          week7: { module: "#", activity: "#" },
+          week8: { module: "#", activity: "#" },
+          week9: { module: "#", activity: "#" },
+          week10: { module: "#", activity: "#" },
+        },
+      },
+      ap10: {
+        term1: {
+          week1: { module: "#", activity: "#" },
+          week2: { module: "#", activity: "#" },
+          week3: { module: "#", activity: "#" },
+          week4: { module: "#", activity: "#" },
+          week5: { module: "#", activity: "#" },
+          week6: { module: "#", activity: "#" },
+          week7: { module: "#", activity: "#" },
+          week8: { module: "#", activity: "#" },
+          week9: { module: "https://youtu.be/VsHfAAZgNEk?si=Tiz4loSOpeFAKSNR", activity: "#" },
+          week10: { module: "#", activity: "#" },
+        },
+        term2: {
+          week1: { module: "#", activity: "#" },
+          week2: { module: "#", activity: "#" },
+          week3: { module: "#", activity: "#" },
+          week4: { module: "#", activity: "#" },
+          week5: { module: "#", activity: "#" },
+          week6: { module: "#", activity: "#" },
+          week7: { module: "#", activity: "#" },
+          week8: { module: "#", activity: "#" },
+          week9: { module: "#", activity: "#" },
+          week10: { module: "#", activity: "#" },
+        },
+        term3: {
+          week1: { module: "#", activity: "#" },
+          week2: { module: "#", activity: "#" },
+          week3: { module: "#", activity: "#" },
+          week4: { module: "#", activity: "#" },
+          week5: { module: "#", activity: "#" },
+          week6: { module: "#", activity: "#" },
+          week7: { module: "#", activity: "#" },
+          week8: { module: "#", activity: "#" },
+          week9: { module: "#", activity: "#" },
+          week10: { module: "#", activity: "#" },
+        },
+      },
+    };
+
+    /* ============================================================
+       HANGGANG DITO LANG ANG LINK DATABASE.
+       HINDI NA KAILANGANG BAGUHIN ANG CODE SA IBABA.
+       ============================================================ */
+
+    const state = { grade:7, term:1, query:"" };
+
+    const gradeInfo = {
+      7: { label:"AP 7", color:"#f6cdd5" },
+      8: { label:"AP 8", color:"#f7d8bd" },
+      9: { label:"AP 9", color:"#cde9dc" },
+      10:{ label:"AP 10",color:"#cfe6f5" }
+    };
+
+    const weekColors = [
+      "#f7d8de","#f8dfc8","#f5e9b9","#d7ecdf","#d7eaf5",
+      "#e4dcf3","#f2d9e2","#f8e7d5","#dcefe8","#dceaf4"
+    ];
+
+    function getLinks(grade,term,week){
+      return LINKS[`ap${grade}`][`term${term}`][`week${week}`];
+    }
+
+    function makeLink(url,label,icon){
+      const pending = !url || url === "#";
+      const safeURL = pending ? "#" : url;
+      return `
+        <a class="resource-link ${pending ? "pending" : ""}"
+           href="${safeURL}"
+           ${pending ? "" : 'target="_blank" rel="noopener noreferrer"'}
+           ${pending ? 'onclick="event.preventDefault(); alert(\'Wala pang nailalagay na link para dito. I-edit ang LINK DATABASE sa index.html.\');"' : ""}>
+          <span><span class="icon">${icon}</span> ${label}</span>
+          <span class="arrow">${pending ? "＋" : "↗"}</span>
+        </a>`;
+    }
+
+    function renderWeeks(){
+      const grid = document.getElementById("weekGrid");
+      document.getElementById("currentTitle").textContent = `AP ${state.grade} • Term ${state.term}`;
+
+      const weeks = Array.from({length:10},(_,i)=>i+1).filter(week=>{
+        if(!state.query) return true;
+        return `ap ${state.grade} term ${state.term} week ${week} module activity`
+          .includes(state.query.toLowerCase());
+      });
+
+      if(!weeks.length){
+        grid.innerHTML = `<div class="empty" style="grid-column:1/-1">
+          Walang tumugma sa paghahanap.
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = weeks.map(week=>{
+        const links = getLinks(state.grade,state.term,week);
+        return `
+          <article class="week-card">
+            <div class="week-top">
+              <div class="week-title">
+                <div class="week-number" style="--week-color:${weekColors[week-1]}">
+                  ${String(week).padStart(2,"0")}
+                </div>
+                <span>Week ${week}</span>
+              </div>
+              <span class="tag">AP ${state.grade}</span>
+            </div>
+
+            <div class="resource-row">
+              ${makeLink(links.module,"Module","📘")}
+              ${makeLink(links.activity,"Activity","✍️")}
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    document.querySelectorAll(".grade-tab").forEach(btn=>{
+      btn.addEventListener("click",()=>{
+        document.querySelectorAll(".grade-tab").forEach(b=>b.classList.remove("active"));
+        btn.classList.add("active");
+        state.grade=Number(btn.dataset.grade);
+        renderWeeks();
+      });
+    });
+
+    document.querySelectorAll(".term-btn").forEach(btn=>{
+      btn.addEventListener("click",()=>{
+        document.querySelectorAll(".term-btn").forEach(b=>b.classList.remove("active"));
+        btn.classList.add("active");
+        state.term=Number(btn.dataset.term);
+        renderWeeks();
+      });
+    });
+
+    document.querySelectorAll("[data-grade-jump]").forEach(link=>{
+      link.addEventListener("click",()=>{
+        state.grade=Number(link.dataset.gradeJump);
+        document.querySelectorAll(".grade-tab").forEach(b=>{
+          b.classList.toggle("active",Number(b.dataset.grade)===state.grade);
+        });
+        renderWeeks();
+      });
+    });
+
+    document.getElementById("weekSearch").addEventListener("input",e=>{
+      state.query=e.target.value.trim();
+      renderWeeks();
+    });
+
+    document.getElementById("randomLesson").addEventListener("click",()=>{
+      state.grade=7+Math.floor(Math.random()*4);
+      state.term=1+Math.floor(Math.random()*3);
+      const week=1+Math.floor(Math.random()*10);
+
+      document.querySelectorAll(".grade-tab").forEach(b=>{
+        b.classList.toggle("active",Number(b.dataset.grade)===state.grade);
+      });
+
+      document.querySelectorAll(".term-btn").forEach(b=>{
+        b.classList.toggle("active",Number(b.dataset.term)===state.term);
+      });
+
+      state.query=`week ${week}`;
+      document.getElementById("weekSearch").value=`Week ${week}`;
+      renderWeeks();
+      document.getElementById("learning-hub").scrollIntoView({behavior:"smooth"});
+    });
+
+    renderWeeks();
+  </script>
+</body>
+</html>
